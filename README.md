@@ -29,6 +29,7 @@ divergirem.
 | Colocar no ar (VPS, domínio, TLS, Komodo) | [docs/DEPLOY.md](./docs/DEPLOY.md) |
 | Construir a UI | [docs/FRONTEND.md](./docs/FRONTEND.md) |
 | Instalar o app na TV | [tv/README.md](./tv/README.md) |
+| Entender o incidente de segurança de 2026-12-11 | [docs/INCIDENT-2026-12-11.md](./docs/INCIDENT-2026-12-11.md) |
 | Ver o histórico e o que falta | [docs/ROADMAP.md](./docs/ROADMAP.md) |
 
 **Se você é uma IA continuando este projeto:** leia `ARCHITECTURE.md` (onde as coisas moram e como

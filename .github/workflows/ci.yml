@@ -38,6 +38,43 @@ jobs:
         working-directory: backend
         run: npm test
 
+  frontend:
+    name: Frontend, versoes e build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Instalar dependencias
+        working-directory: frontend
+        run: npm ci
+
+      # Portao do incidente de 2026-12-11: se next/react/react-dom voltarem para uma
+      # faixa vulneravel (CVE-2025-55182), o build para aqui.
+      - name: Piso de seguranca (CVE-2025-55182)
+        working-directory: frontend
+        run: npm run check:security
+
+      - name: Auditoria de vulnerabilidades criticas
+        working-directory: frontend
+        run: npm audit --audit-level=critical
+
+      - name: Testes de dominio
+        working-directory: frontend
+        run: npm run test:front
+
+      - name: Build de producao
+        working-directory: frontend
+        run: npm run build
+        env:
+          NEXT_PUBLIC_API_BASE_URL: http://localhost:3001
+
   imagem:
     name: Imagem de producao
     runs-on: ubuntu-latest

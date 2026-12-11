@@ -232,7 +232,8 @@ Android e no desktop, basta a permissão do navegador.
 
 1. **lint do contrato** (`redocly lint`);
 2. **suíte de testes** (com cache do binário do `mongod`);
-3. **build da imagem de produção** — é o passo que pega um Dockerfile que produz algo que não sobe.
+3. **build da imagem de produção** — é o passo que pega um Dockerfile que produz algo que não sobe;
+4. **frontend** — instala, confere o piso de segurança, audita vulnerabilidades críticas, testa e builda.
 
 ---
 
@@ -392,3 +393,37 @@ sudo tail -5 /var/log/houseworks-backup.log
 sudo tail -20 /var/log/houseworks-restore.log
 sudo ls -la /var/backups/houseworks/
 ```
+
+---
+
+## 13. Segurança de dependências do frontend
+
+O incidente de **2026-12-11** foi uma RCE em React Server Components
+([CVE-2025-55182](https://github.com/advisories/GHSA-9qr9-h5gf-34mp)) com Next.js 15.3.4 e
+React 19.1.0. O registro completo está em
+[INCIDENT-2026-12-11.md](./INCIDENT-2026-12-11.md).
+
+**Pisos atuais** (o CI reprova abaixo disso):
+
+| Pacote | Piso |
+|---|---|
+| `next` | **15.5.29** |
+| `react` / `react-dom` | **19.2.4** (o projeto usa 19.2.9) |
+
+Antes de buildar ou abrir PR:
+
+```bash
+cd frontend
+npm ci
+npm run check:security          # piso de versões (CVE-2025-55182)
+npm audit --audit-level=critical
+npm run test:front
+npm run build
+```
+
+O container de produção roda como `node` (não root), com `cap_drop: ALL`,
+`no-new-privileges`, `pids_limit: 256` e `/tmp`/`/var/tmp` em `tmpfs` `noexec` — ver
+`frontend/Dockerfile` e os `docker-compose.*.yml`.
+
+> **O container comprometido não deve ser reiniciado.** Ele está parado com
+> `restart=no` e a evidência está em `/root/incident-2026-12-11` no servidor.
