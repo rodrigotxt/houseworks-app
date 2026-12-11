@@ -74,6 +74,17 @@ services:
       NODE_ENV: production
     expose:
       - '3000'
+    # Defesa em profundidade para o incidente de 2026-12-11: se voltar a existir RCE,
+    # o processo não vira root, não ganha privilégios, não abre centenas de processos e
+    # não executa binário baixado em /tmp ou /var/tmp.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 256
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m
+      - /var/tmp:rw,noexec,nosuid,nodev,size=64m
     depends_on:
       - backend
 

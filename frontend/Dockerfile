@@ -25,7 +25,12 @@ ENV NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL
 ENV NEXT_TELEMETRY_DISABLED=1
 
 RUN npm ci
-COPY . .
+COPY --chown=node:node . .
+
+# O processo NÃO roda como root. Se houver outra RCE, o atacante cai no usuário
+# "node" (uid 1000) em vez de root dentro do container.
+RUN chown -R node:node /app
+USER node
 RUN npm run build
 
 ENV NODE_ENV=production

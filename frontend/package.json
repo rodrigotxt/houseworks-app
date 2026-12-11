@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "check:security": "node scripts/check-security-versions.mjs",
     "gen:api": "node scripts/generate-api-types.mjs",
     "gen:icons": "node scripts/generate-icons.mjs",
     "test:spatial": "node --test lib/device/spatial.test.ts",
@@ -23,16 +24,16 @@
     "dotenv": "^16.5.0",
     "jose": "^6.0.11",
     "jsonwebtoken": "^9.0.2",
-    "next": "15.3.4",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "next": "15.5.29",
+    "react": "19.2.9",
+    "react-dom": "19.2.9"
   },
   "devDependencies": {
     "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "openapi-typescript": "^7.13.0",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "typescript": "^5"
   }
 }
